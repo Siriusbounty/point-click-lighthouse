@@ -1,4 +1,4 @@
-// The Last Lighthouse: constants — the logical stage, the palette, and every item and
+// The Gull Who Lit the Dawn: constants — the logical stage, the palette, and every item and
 // hotspot rectangle. The game paints a fixed 1280x480 stage and scales it to the window,
 // so a screenshot at 1280x480 is the game exactly as designed.
 export const W = 1280;
