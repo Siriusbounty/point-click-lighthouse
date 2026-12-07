@@ -37,7 +37,7 @@ export function createInput(canvas, world) {
   canvas.addEventListener('click', (event) => {
     const point = toStage(event);
     updateHover(point);
-    if (world.state.screen === 'win') {
+    if (world.state.screen === 'win' || world.state.screen === 'fail') {
       world.reset();
       return;
     }
@@ -45,7 +45,7 @@ export function createInput(canvas, world) {
   });
   window.addEventListener('keydown', (event) => {
     if (event.key === KEY_DESELECT) world.state.selected = null;
-    if ((event.key === KEY_RESTART || event.key === 'R') && world.state.screen === 'win') world.reset();
+    if ((event.key === KEY_RESTART || event.key === 'R') && (world.state.screen === 'win' || world.state.screen === 'fail')) world.reset();
     if (event.key === ' ' && world.state.screen === 'title') world.clickAt(W / 2, 200);
   });
   return { mouse: () => mouse };
