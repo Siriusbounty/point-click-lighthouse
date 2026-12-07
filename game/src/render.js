@@ -2,7 +2,7 @@
 // lighthouse, keeper, ghost gull, lamp room, inventory strip and dialogue bar. No image
 // file is ever loaded. The stage is a fixed 1280x480 and is scaled to fit the window.
 import { CLIFF_HOTSPOTS, DIALOGUE_Y, H, ITEMS, LAMP_HOTSPOTS, PALETTE, STRIP_Y, W } from './config.js';
-import { SCENE_CLIFF, SCREEN_TITLE, SCREEN_WIN } from './world.js';
+import { NIGHT_SECONDS, SCENE_CLIFF, SCREEN_FAIL, SCREEN_TITLE, SCREEN_WIN } from './world.js';
 
 const TITLE_FONT = 'Georgia, "Times New Roman", serif';
 
@@ -695,12 +695,16 @@ export function createRenderer(canvas) {
       ctx.stroke();
       if (state.inventory[i]) drawItemIcon(ctx, state.inventory[i], x + 20, y + 1, 32);
     }
-    // Right side: progress and the hint.
+    // Right side: the night's clock, progress and the hint.
     ctx.textAlign = 'right';
     ctx.fillStyle = PALETTE.text;
     ctx.font = '14px Georgia, serif';
     const done = ['keyTaken', 'oilTaken', 'clothTaken', 'matchesTaken', 'doorUnlocked', 'lensClean', 'oilFilled', 'lampLit'].filter((k) => state.flags[k]).length;
-    ctx.fillText(`The night's work: ${done} of 8   ·   Steps: ${state.steps}`, W - 24, STRIP_Y + 24);
+    const left = Math.max(0, NIGHT_SECONDS - state.elapsed);
+    const clock = state.flags.lampLit
+      ? 'Dawn breaking…'
+      : `Dawn in ${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`;
+    ctx.fillText(`${clock}   ·   The night's work: ${done} of 8   ·   Steps: ${state.steps}`, W - 24, STRIP_Y + 24);
     ctx.fillStyle = PALETTE.dimText;
     ctx.font = '12px Georgia, serif';
     ctx.fillText(state.selected ? `${ITEMS[state.selected].name} selected — click where to use it` : 'Click an object to pick it up · click an item, then where to use it', W - 24, STRIP_Y + 42);
@@ -775,10 +779,10 @@ export function createRenderer(canvas) {
     ctx.textAlign = 'center';
     ctx.fillStyle = PALETTE.brassLight;
     ctx.font = '54px Georgia, serif';
-    ctx.fillText('THE LAST LIGHTHOUSE', W / 2, 150);
+    ctx.fillText('THE GULL WHO LIT THE DAWN', W / 2, 150);
     ctx.fillStyle = PALETTE.text;
     ctx.font = 'italic 21px Georgia, serif';
-    ctx.fillText('The keeper\'s final night before the light goes automatic.', W / 2, 190);
+    ctx.fillText('Mira the ghost gull kept one last cloth dry for forty years. Tonight she lights the dawn.', W / 2, 190);
     ctx.font = '18px Georgia, serif';
     ctx.fillStyle = PALETTE.dimText;
     ctx.fillText('A point-and-click tale in two scenes — cliff and lamp room.', W / 2, 222);
@@ -825,7 +829,7 @@ export function createRenderer(canvas) {
     ctx.fillText('THE LIGHT IS LIT', W / 2, 140);
     ctx.fillStyle = PALETTE.text;
     ctx.font = 'italic 21px Georgia, serif';
-    ctx.fillText('Dawn breaks over the black water — and the ships can see home.', W / 2, 180);
+    ctx.fillText('Dawn breaks over the black water — Mira\'s light turns, and the ships can see home.', W / 2, 180);
     const mins = Math.floor(state.elapsed / 60);
     const secs = Math.floor(state.elapsed % 60);
     ctx.font = '18px Georgia, serif';
@@ -834,6 +838,53 @@ export function createRenderer(canvas) {
     const blink = 0.75 + 0.25 * Math.sin(t * 2.5);
     ctx.globalAlpha = blink;
     ctx.fillText('— Click anywhere to play again —', W / 2, 300);
+    ctx.globalAlpha = 1;
+    ctx.textAlign = 'left';
+  }
+
+  function drawFail(state, t) {
+    // A dawn that arrived too soon: the sea still dark, the lamp still cold.
+    const g = ctx.createLinearGradient(0, 0, 0, STRIP_Y);
+    g.addColorStop(0, '#0a0e2a');
+    g.addColorStop(0.6, '#3a2a44');
+    g.addColorStop(1, '#6a3a34');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, STRIP_Y);
+    ctx.fillStyle = '#8a94b8';
+    ctx.beginPath();
+    ctx.arc(640, 330, 30, 0, 6.2832);
+    ctx.fill();
+    ctx.fillStyle = '#5a4a52';
+    ctx.fillRect(0, 336, W, 4);
+    const sg = ctx.createLinearGradient(0, 340, 0, STRIP_Y);
+    sg.addColorStop(0, '#1a2233');
+    sg.addColorStop(1, '#0a1220');
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, 340, W, STRIP_Y - 340);
+    // The lighthouse, small and dark against the grey dawn.
+    ctx.save();
+    ctx.translate(980, 60);
+    ctx.scale(0.62, 0.62);
+    ctx.translate(-965, -26);
+    lighthouse(state, t);
+    ctx.restore();
+    ctx.fillStyle = 'rgba(6, 8, 24, 0.5)';
+    ctx.fillRect(0, 0, W, STRIP_Y);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#d9c9a0';
+    ctx.font = '46px Georgia, serif';
+    ctx.fillText('THE DAWN CAME TOO SOON', W / 2, 140);
+    ctx.fillStyle = PALETTE.text;
+    ctx.font = 'italic 21px Georgia, serif';
+    ctx.fillText('Dawn breaks over a dark sea. The light never lit — the ships turn back.', W / 2, 180);
+    const mins = Math.floor(state.elapsed / 60);
+    const secs = Math.floor(state.elapsed % 60);
+    ctx.font = '18px Georgia, serif';
+    ctx.fillText(`The night's work: ${['keyTaken', 'oilTaken', 'clothTaken', 'matchesTaken', 'doorUnlocked', 'lensClean', 'oilFilled', 'lampLit'].filter((k) => state.flags[k]).length} of 8  ·  Steps: ${state.steps}  ·  Night lasted: ${mins}:${String(secs).padStart(2, '0')}`, W / 2, 224);
+    ctx.font = '20px Georgia, serif';
+    const blink = 0.75 + 0.25 * Math.sin(t * 2.5);
+    ctx.globalAlpha = blink;
+    ctx.fillText('— Click anywhere to try the night again —', W / 2, 300);
     ctx.globalAlpha = 1;
     ctx.textAlign = 'left';
   }
@@ -848,12 +899,14 @@ export function createRenderer(canvas) {
       drawTitle(state, time);
     } else if (state.screen === SCREEN_WIN) {
       drawWin(state, time);
+    } else if (state.screen === SCREEN_FAIL) {
+      drawFail(state, time);
     } else if (state.scene === SCENE_CLIFF) {
       drawCliff(state, time);
     } else {
       drawLampRoom(state, time);
     }
-    if (state.screen !== SCREEN_TITLE && state.screen !== SCREEN_WIN) {
+    if (state.screen !== SCREEN_TITLE && state.screen !== SCREEN_WIN && state.screen !== SCREEN_FAIL) {
       drawHotspots(state, time);
       drawDialogue(state);
     }
