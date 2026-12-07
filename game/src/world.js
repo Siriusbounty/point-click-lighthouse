@@ -9,9 +9,14 @@ export const SCENE_LAMP = 'lamp';
 export const SCREEN_TITLE = 'title';
 export const SCREEN_PLAY = 'play';
 export const SCREEN_WIN = 'win';
+export const SCREEN_FAIL = 'fail';
 
 /** Seconds from lighting the lamp until the dawn breaks and the game is won. */
 const DAWN_SECONDS = 4;
+
+/** Seconds of night the player gets: if the lamp is still dark when the clock runs
+ * out, the dawn arrives unlit and the night is lost. */
+export const NIGHT_SECONDS = 300;
 
 /** Fresh state: an unlit lighthouse, an empty strip, and a keeper waiting on the cliff. */
 export function freshState() {
@@ -218,6 +223,10 @@ export function createWorld(random) {
       return 'start';
     }
     if (state.screen === SCREEN_WIN) return 'win';
+    if (state.screen === SCREEN_FAIL) {
+      reset();
+      return 'fail';
+    }
     if (y >= 428) {
       const slot = Math.floor((x - 24) / 92);
       if (slot >= 0 && slot < 4 && state.inventory[slot]) {
@@ -239,7 +248,9 @@ export function createWorld(random) {
     return hot.id;
   }
 
-  /** Advance the clock: the beam sweeps, the dawn breaks once the lamp is lit. */
+  /** Advance the clock: the beam sweeps, the dawn breaks once the lamp is lit — and if
+   * the night runs out with the lamp still dark, the dawn arrives unlit and the night
+   * is lost. */
   function step(dt) {
     if (state.screen !== SCREEN_PLAY) return;
     state.elapsed += dt;
@@ -250,6 +261,11 @@ export function createWorld(random) {
         state.screen = SCREEN_WIN;
         say('', 'Dawn breaks over the black water — and the light is still turning.');
       }
+      return;
+    }
+    if (state.elapsed >= NIGHT_SECONDS) {
+      state.screen = SCREEN_FAIL;
+      say('', 'Dawn breaks over a dark sea. The light never lit — the ships turn back.');
     }
   }
 
