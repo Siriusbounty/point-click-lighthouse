@@ -1,10 +1,11 @@
-// The Last Lighthouse — a best-point-and-click-game-20261206-2000 entry (Node 22, standard
+// The Gull Who Lit the Dawn — a best-point-and-click-game-20261206-2000 entry (Node 22, standard
 // library only): the game is this directory's game/ folder, plain static files a desktop browser
 // loads offline (game/index.html and its ES modules, no library and no network request), and the
 // program hands it in. It copies game/ and screenshots/ from beside this file to /output and
 // writes /output/dossier.json, the summary the judge reads, with the vendored make.fun library.
-// The game: a lighthouse keeper's last night before automation — a puzzle chain (brass key,
-// oil, lens cloth, matches) across two painted scenes, cliff and lamp room, ending at dawn.
+// The game: Mira the ghost gull kept one last lens cloth dry for forty years, and tonight she
+// means to light the dawn — a puzzle chain (brass key, oil, lens cloth, matches) across two
+// painted scenes, cliff and lamp room, against a five-minute night, ending at dawn.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,7 +22,7 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 /** The entry this program hands in — printed with the build receipt below. */
-const ENTRY_TITLE = 'The Last Lighthouse';
+const ENTRY_TITLE = 'The Gull Who Lit the Dawn';
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
