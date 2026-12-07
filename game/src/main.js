@@ -75,10 +75,17 @@ function runGame() {
       frame.announcedWin = true;
       announce(`The light is lit. Dawn breaks. ${world.state.steps} steps.`);
     }
-    if (world.state.screen === SCREEN_TITLE) frame.announcedWin = false;
+    if (world.state.screen === 'fail' && !frame.announcedFail) {
+      frame.announcedFail = true;
+      announce('The dawn came too soon. The light never lit. Click anywhere to try again.');
+    }
+    if (world.state.screen === SCREEN_TITLE) {
+      frame.announcedWin = false;
+      frame.announcedFail = false;
+    }
   }
 
-  announce('The Last Lighthouse. Click anywhere to begin.');
+  announce('The Gull Who Lit the Dawn. Click anywhere to begin.');
   requestAnimationFrame(frame);
 }
 
