@@ -1,4 +1,8 @@
-# The Last Lighthouse
+# The Gull Who Lit the Dawn
+
+[![make.fun · best-point-and-click-game-20261206-2000](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/Siriusbounty/point-click-lighthouse/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/Siriusbounty/point-click-lighthouse/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
 
 A complete, original point-and-click adventure for the
 [best point-and-click game bounty](https://make.fun/bounty/best-point-and-click-game-20261206-2000).
@@ -7,11 +11,14 @@ all art drawn in code.
 
 ## The story
 
-Elias has kept the lighthouse for forty years. Tonight the lamp goes automatic and he
-goes ashore — but first, one last lighting. The player must light the lamp before dawn:
-take the brass key, fetch the oil, coax a lens cloth out of Mira the ghost gull, unlock
-the lamp room, clean the salt-filmed lens, fill the tank, and strike the match. Then the
-beam turns, the dawn breaks, and the ships can see home.
+Mira drowned off this rock in '87 and never left. For forty years the ghost gull has
+kept one last lens cloth dry, waiting for a night when the light matters — and tonight
+is that night: the lamp goes automatic at dawn, keeper Elias goes ashore, and the sea
+has five minutes of night left in it. The player must light the lamp before the dawn
+arrives: take the brass key, fetch the oil, coax the cloth out of Mira herself, unlock
+the lamp room, clean the salt-filmed lens, fill the tank, and strike the match. Light
+her in time and the beam turns, the dawn breaks, and the ships can see home. Run out
+of night and the dawn breaks over a dark sea — try the night again.
 
 ## How to play
 
@@ -20,6 +27,8 @@ beam turns, the dawn breaks, and the ships can see home.
   oil → tank, matches → burner).
 - **Esc** puts an item away. The keeper and the gull remember what you have done —
   talk to them twice and the lines change.
+- **The night is timed**: the strip counts down to dawn (5:00). If the lamp is still
+  dark when the clock runs out, the night is lost — click anywhere to try again.
 - Two scenes: the cliff outside and the lamp room within. Win by lighting the lamp;
   the win screen shows your steps and time.
 
@@ -34,7 +43,7 @@ and two objects in the inventory strip.
 
 - `game/index.html` — the page; `game/src/` — one job per file:
   `config.js` (stage, palette, hotspots), `random.js` (seeded stars and sea),
-  `world.js` (state, puzzle chain, inventory), `dialogue.js` (Elias and Mira),
+  `world.js` (state, puzzle chain, night timer, inventory), `dialogue.js` (Elias and Mira),
   `render.js` (all painting), `input.js` (mouse and keyboard), `shots.js`
   (screenshot staging), `main.js` (boot and loop).
 - `main.ts` — the Node 22 program that hands the game in (copies `game/` and
