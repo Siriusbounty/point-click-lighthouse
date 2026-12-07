@@ -11,7 +11,7 @@ export function keeperLine(flags) {
   if (flags.oilTaken && flags.keyTaken) return 'Key and oil. Good hands. The door will open for that key — it always has.';
   if (flags.keyTaken) return 'The key fits the lamp-room door. The oil shed is yours too — take what the night needs.';
   if (flags.talkedKeeper) return 'One last night, then the machines take her. Light her properly, mind — she deserves a proper goodbye.';
-  return 'You came for the last lighting? I am Elias — keeper here forty years. Tonight the lamp goes automatic, and I go ashore.';
+  return 'You came for the last lighting? I am Elias — keeper here forty years. Tonight the lamp goes automatic, and I go ashore. And Mira — the gull who drowned off this rock — has kept one last cloth dry for a night like this.';
 }
 
 /**
